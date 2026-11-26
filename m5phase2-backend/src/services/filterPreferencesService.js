@@ -1,6 +1,6 @@
 import Station from "../models/nearbyStationModel.js";
 
-function buildFilterQuery(filters) {
+export function buildFilterQuery(filters) {
   if (!filters || filters.length === 0) {
     return {};
   }
@@ -20,6 +20,10 @@ function buildFilterQuery(filters) {
   }
   if (filters.includes("diesel")) {
     orConditions.push({ hasZDiesel: true });
+  }
+  // MongoDB rejects an empty $or, so unknown filters mean no filter
+  if (orConditions.length === 0) {
+    return {};
   }
   return { $or: orConditions };
 }
