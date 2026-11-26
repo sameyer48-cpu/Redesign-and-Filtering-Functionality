@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
 import styles from "./FilterPreferences.module.css";
 
-export default function FilterPreferences({ onClose, onFiltersChange }) {
-  const [selectedFilters, setSelectedFilters] = useState([]);
+export default function FilterPreferences({
+  initialFilters = [],
+  onClose,
+  onFiltersChange,
+}) {
+  // Starts from the filters already on the map, otherwise reopening the panel clears them
+  const [selectedFilters, setSelectedFilters] = useState(initialFilters);
 
   function toggleFilter(filterKey) {
     setSelectedFilters((current) =>

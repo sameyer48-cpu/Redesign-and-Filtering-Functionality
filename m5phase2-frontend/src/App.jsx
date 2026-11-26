@@ -133,6 +133,7 @@ function App() {
 
         {showFilterPreferences && (
           <FilterPreferences
+            initialFilters={selectedFilters}
             onClose={() => setShowFilterPreferences(false)}
             onFiltersChange={handleFiltersChange}
           />
